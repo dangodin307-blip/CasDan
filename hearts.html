@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Forever</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+    }
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let offset = 0;
+
+function heartX(t) {
+    return 16 * Math.pow(Math.sin(t), 3);
+}
+
+function heartY(t) {
+    return 13 * Math.cos(t)
+        - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t)
+        - Math.cos(4 * t);
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "red";
+    ctx.font = "20px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const scale = 25;
+
+    const words = 50; // fewer words = more spacing (more readable)
+
+    for (let i = 0; i < words; i++) {
+
+        let t = (i / words) * Math.PI * 2 + offset;
+
+        let x = heartX(t) * scale;
+        let y = heartY(t) * scale;
+
+        ctx.fillText("🥰🥰I lOVE YOU CASSY 🥰🥰", centerX + x, centerY - y);
+    }
+
+    offset += 0.005; // 🔥 Slower speed (was 0.02)
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
